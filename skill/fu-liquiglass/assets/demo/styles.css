@@ -467,7 +467,7 @@ h1 {
 
   @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
     .nav-links {
-      background: rgb(238 244 250 / 0.72);
+      background: rgb(238 244 250 / 0.88);
       -webkit-backdrop-filter: blur(30px) saturate(145%);
       backdrop-filter: blur(30px) saturate(145%);
     }
