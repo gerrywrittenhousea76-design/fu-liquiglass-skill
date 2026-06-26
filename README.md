@@ -36,6 +36,22 @@ FU—Liquiglass 是一个用于网页设计与前端实现的 Codex Skill。它�
 skill/fu-liquiglass/assets/demo/before-after.html
 ```
 
+#### 劣质 AI 感练习页
+
+如果想演示“先给 Codex 一个很糟糕的 AI 生成网页，再用 FU—Liquiglass 优化它”，可以打开这个故意做坏的练习页面：
+
+![劣质 AI 感练习页](docs/images/ai-slop-before.jpg)
+
+```text
+skill/fu-liquiglass/assets/demo/ai-slop.html
+```
+
+可以用这个提示词做演示：
+
+```text
+使用 $fu-liquiglass 优化 ai-slop.html，让它从劣质 AI 生成感变成克制、清晰、有苹果官网质感的液态玻璃网页。
+```
+
 典型效果包括：
 
 - 普通导航升级为带背景折射感的透明玻璃导航；
@@ -161,6 +177,23 @@ The repository includes a comparison page: the left side recreates the first ref
 
 ```text
 skill/fu-liquiglass/assets/demo/before-after.html
+```
+
+#### Bad AI baseline page
+
+To demonstrate improving an intentionally overcooked AI-generated website with FU—Liquiglass, open this deliberately flawed practice page:
+
+![Bad AI baseline page](docs/images/ai-slop-before.jpg)
+
+```text
+skill/fu-liquiglass/assets/demo/ai-slop.html
+```
+
+Example demo prompt:
+
+```text
+Use $fu-liquiglass to refine ai-slop.html from an overcooked AI-generated page
+into a restrained, readable, Apple-inspired liquid-glass website.
 ```
 
 Typical outcomes include:

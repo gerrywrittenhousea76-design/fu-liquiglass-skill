@@ -25,6 +25,7 @@ Create restrained liquid-glass interfaces that stay readable, responsive, access
 - Read [references/qa-checklist.md](references/qa-checklist.md) before final verification.
 - Reuse [assets/demo](assets/demo) when a lightweight standalone starter or visual reference is useful.
   Use `assets/demo/before-after.html` when a public before/after showcase is needed.
+  Use `assets/demo/ai-slop.html` when an intentionally flawed AI-generated baseline is useful for optimization demos.
 - Run `node scripts/liquiglass-audit.mjs <project-path>` for a static implementation audit. Add `--strict` when missing production safeguards should fail the command.
 
 ## Build the surface primitive
