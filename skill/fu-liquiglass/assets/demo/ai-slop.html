@@ -3,20 +3,29 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#9a00ff" />
-    <title>Bad AI Webpage Baseline — Intentionally Overcooked</title>
+    <meta name="theme-color" content="#e7f0fb" />
+    <title>PromptlyMax — Liquid Glass AI Workspace</title>
     <style>
       :root {
-        color: white;
-        background: #080018;
-        font-family:
-          "Arial Rounded MT Bold", ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI",
-          sans-serif;
-        --pink: #ff3bf5;
-        --cyan: #2ffcff;
-        --acid: #dbff00;
-        --purple: #7b2dff;
-        --orange: #ff8a00;
+        color: #0d1728;
+        background: #e7f0fb;
+        font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        font-synthesis: none;
+        --lg-tint: rgb(255 255 255 / 0.2);
+        --lg-tint-strong: rgb(248 252 255 / 0.72);
+        --lg-border: rgb(255 255 255 / 0.58);
+        --lg-highlight: rgb(255 255 255 / 0.58);
+        --lg-shadow: 0 24px 70px rgb(34 55 88 / 0.16);
+        --lg-blur: 24px;
+        --lg-saturation: 145%;
+        --lg-radius: 26px;
+        --ink: #0d1728;
+        --muted: rgb(13 23 40 / 0.66);
+        --soft: rgb(13 23 40 / 0.48);
+        --blue: #2f6f9f;
+        --violet: #7c76a9;
+        --peach: #d8a293;
+        --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
       }
 
       * {
@@ -32,55 +41,34 @@
         min-height: 100svh;
         margin: 0;
         overflow-x: hidden;
-        background:
-          repeating-linear-gradient(
-            37deg,
-            rgb(255 255 255 / 0.05) 0 2px,
-            transparent 2px 11px
-          ),
-          radial-gradient(circle at 10% 10%, #ff00cc 0 9%, transparent 26%),
-          radial-gradient(circle at 82% 12%, #00f7ff 0 8%, transparent 24%),
-          radial-gradient(circle at 70% 88%, #ffe600 0 11%, transparent 32%),
-          linear-gradient(135deg, #11002d 0%, #4d007b 38%, #001c58 69%, #17001f 100%);
-        animation: background-panic 8s linear infinite alternate;
       }
 
       body::before {
-        content: "AI AI AI AI AI AI AI AI AI AI AI AI AI AI AI";
+        content: "";
         position: fixed;
-        inset: auto -18vw 16vh auto;
-        z-index: -1;
-        width: 130vw;
-        color: rgb(255 255 255 / 0.07);
-        font-size: clamp(54px, 12vw, 190px);
-        font-weight: 900;
-        letter-spacing: -0.1em;
-        line-height: 0.8;
-        transform: rotate(-18deg);
-        filter: blur(1px);
-        pointer-events: none;
+        inset: 0;
+        z-index: -3;
+        background:
+          radial-gradient(circle at 9% 8%, #ffffff 0 9%, transparent 28%),
+          radial-gradient(circle at 78% 11%, rgb(231 197 188 / 0.62) 0 10%, transparent 28%),
+          radial-gradient(circle at 80% 74%, rgb(55 111 152 / 0.34) 0 14%, transparent 36%),
+          linear-gradient(145deg, #f7fbff 0%, #dbeaf5 43%, #c9d7eb 71%, #ead6d0 100%);
       }
 
       body::after {
         content: "";
         position: fixed;
         inset: 0;
-        z-index: -1;
-        background-image:
-          radial-gradient(circle, rgb(255 255 255 / 0.5) 0 1px, transparent 1.4px),
-          linear-gradient(rgb(255 255 255 / 0.05) 1px, transparent 1px),
-          linear-gradient(90deg, rgb(255 255 255 / 0.05) 1px, transparent 1px);
-        background-size:
-          31px 31px,
-          58px 58px,
-          58px 58px;
-        mix-blend-mode: screen;
-        opacity: 0.44;
+        z-index: -2;
+        background:
+          linear-gradient(115deg, rgb(255 255 255 / 0.42), transparent 40%),
+          radial-gradient(circle at 70% 46%, transparent 0 24%, rgb(26 45 77 / 0.1) 58%, transparent 74%);
         pointer-events: none;
       }
 
       a {
         color: inherit;
+        text-decoration: none;
       }
 
       button {
@@ -88,596 +76,839 @@
         font: inherit;
       }
 
+      .scene-orb {
+        position: fixed;
+        z-index: -1;
+        border-radius: 48% 52% 64% 36% / 46% 38% 62% 54%;
+        filter: blur(2px);
+        opacity: 0.82;
+        pointer-events: none;
+        animation: drift 15s var(--ease-out) infinite alternate;
+      }
+
+      .scene-orb--blue {
+        top: 24%;
+        right: -3%;
+        width: min(44vw, 650px);
+        aspect-ratio: 1.14;
+        background: linear-gradient(150deg, #163b63, #4c86ad 56%, #bddfe0);
+        box-shadow: inset 34px 20px 90px rgb(255 255 255 / 0.24);
+        transform: rotate(-17deg);
+      }
+
+      .scene-orb--violet {
+        right: 25%;
+        bottom: -21%;
+        width: min(38vw, 540px);
+        aspect-ratio: 1;
+        background: linear-gradient(155deg, #6f6d96, #a998bb 48%, #e0c6ca);
+        animation-delay: -5s;
+      }
+
+      .scene-orb--peach {
+        top: 7%;
+        right: 27%;
+        width: min(21vw, 290px);
+        aspect-ratio: 1;
+        background: linear-gradient(135deg, #f1d5c3, #d99a86);
+        opacity: 0.5;
+        animation-delay: -9s;
+      }
+
       .page-shell {
-        width: min(1180px, calc(100% - 28px));
+        width: min(1180px, calc(100% - 48px));
         margin: 0 auto;
-        padding: 18px 0 54px;
+        padding: max(18px, env(safe-area-inset-top)) 0 72px;
       }
 
-      .slop-nav {
-        position: sticky;
-        top: 14px;
-        z-index: 20;
-        display: grid;
-        grid-template-columns: auto 1fr auto;
-        gap: 16px;
-        align-items: center;
-        min-height: 74px;
-        padding: 10px 12px 10px 18px;
-        border: 2px solid rgb(255 255 255 / 0.45);
-        border-radius: 28px 8px 32px 14px;
-        background:
-          linear-gradient(100deg, rgb(255 255 255 / 0.22), rgb(255 0 234 / 0.18)),
-          rgb(255 255 255 / 0.12);
+      .glass {
+        position: relative;
+        isolation: isolate;
+        border: 1px solid var(--lg-border);
+        background: rgb(238 244 250 / 0.94);
         box-shadow:
-          0 0 0 4px rgb(255 255 255 / 0.06),
-          0 0 42px rgb(255 0 245 / 0.42),
-          inset 0 0 30px rgb(255 255 255 / 0.12);
-        -webkit-backdrop-filter: blur(7px) saturate(220%);
-        backdrop-filter: blur(7px) saturate(220%);
+          var(--lg-shadow),
+          inset 0 1px 0 rgb(255 255 255 / 0.44);
       }
 
-      .logo {
+      @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .glass {
+          background: var(--lg-tint);
+          -webkit-backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturation));
+          backdrop-filter: blur(var(--lg-blur)) saturate(var(--lg-saturation));
+        }
+      }
+
+      .glass::before {
+        content: "";
+        position: absolute;
+        inset: 1px;
+        z-index: -1;
+        border-radius: inherit;
+        background:
+          linear-gradient(135deg, rgb(255 255 255 / 0.48), transparent 38%),
+          radial-gradient(circle at 86% 116%, rgb(255 255 255 / 0.18), transparent 42%);
+        pointer-events: none;
+      }
+
+      .site-header {
+        position: sticky;
+        top: max(16px, env(safe-area-inset-top));
+        z-index: 20;
+      }
+
+      .nav-shell {
+        position: relative;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        min-height: 66px;
+        padding: 8px 10px 8px 20px;
+        border-radius: 24px;
+      }
+
+      .brand,
+      .nav-links,
+      .nav-trigger,
+      .action,
+      .primary-action,
+      .secondary-action {
         display: inline-flex;
         align-items: center;
+      }
+
+      .brand {
         gap: 10px;
-        min-width: 160px;
-        text-decoration: none;
+        width: max-content;
+        font-weight: 720;
+        letter-spacing: -0.04em;
       }
 
-      .logo-mark {
-        display: grid;
-        width: 40px;
-        height: 40px;
-        place-items: center;
-        border-radius: 13px 21px 9px 28px;
-        background:
-          radial-gradient(circle at 25% 22%, white, transparent 18%),
-          linear-gradient(135deg, var(--acid), var(--pink), var(--cyan));
-        box-shadow:
-          0 0 22px var(--cyan),
-          inset 0 -6px 14px rgb(0 0 0 / 0.28);
-        color: #140020;
-        font-weight: 1000;
-      }
-
-      .logo strong {
-        display: block;
-        color: white;
-        font-size: 17px;
-        line-height: 0.9;
-        text-shadow: 0 0 14px var(--cyan);
-      }
-
-      .logo span:last-child {
-        display: block;
-        color: var(--acid);
-        font-size: 10px;
-        font-weight: 900;
-        letter-spacing: 0.15em;
+      .brand-mark {
+        width: 19px;
+        height: 19px;
+        border: 1px solid rgb(255 255 255 / 0.78);
+        border-radius: 50% 50% 44% 56%;
+        background: linear-gradient(145deg, #173a62, #8cc3d7);
+        box-shadow: inset 3px 3px 6px rgb(255 255 255 / 0.42);
       }
 
       .nav-links {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 5px;
+        justify-self: center;
+        gap: 6px;
       }
 
-      .nav-links a,
-      .nav-trigger,
-      .cta {
-        min-height: 42px;
-        padding: 0 13px;
-        border: 1px solid rgb(255 255 255 / 0.25);
-        border-radius: 999px;
-        background: rgb(255 255 255 / 0.08);
-        color: white;
-        font-size: 13px;
-        font-weight: 850;
-        text-decoration: none;
-        text-shadow: 0 0 9px rgb(0 0 0 / 0.45);
+      .nav-links > a,
+      .nav-trigger {
+        min-height: 44px;
+        padding: 0 14px;
+        border: 0;
+        border-radius: 15px;
+        background: transparent;
+        color: rgb(13 23 40 / 0.82);
+        cursor: pointer;
+        font-size: 14px;
+        font-weight: 630;
+        transition:
+          background-color 160ms ease,
+          transform 160ms ease;
+      }
+
+      .nav-links > a:hover,
+      .nav-trigger:hover,
+      .nav-trigger[aria-expanded="true"] {
+        background: rgb(255 255 255 / 0.26);
+      }
+
+      .nav-item {
+        position: relative;
+        padding-bottom: 14px;
+        margin-bottom: -14px;
       }
 
       .nav-trigger {
-        cursor: pointer;
+        gap: 7px;
       }
 
-      .nav-links a:nth-child(2) {
-        transform: translateY(5px);
+      .nav-trigger span {
+        transition: transform 220ms var(--ease-out);
       }
 
-      .cta {
-        display: inline-flex;
-        align-items: center;
-        border: 0;
-        background: linear-gradient(90deg, #fff500, #ff00c8 47%, #00e5ff);
-        color: #16001f;
-        box-shadow:
-          0 0 30px rgb(255 0 200 / 0.72),
-          inset 0 2px 0 rgb(255 255 255 / 0.65);
-        white-space: nowrap;
+      .nav-trigger[aria-expanded="true"] span {
+        transform: rotate(180deg);
+      }
+
+      .dropdown {
+        position: absolute;
+        top: 54px;
+        left: -8px;
+        display: grid;
+        width: 220px;
+        padding: 8px;
+        border-radius: 20px;
+        background: rgb(240 246 252 / 0.94);
+        opacity: 0;
+        transform: translateY(-8px) scale(0.97);
+        transform-origin: top left;
+        visibility: hidden;
+        pointer-events: none;
+        transition:
+          opacity 190ms ease,
+          transform 250ms var(--ease-out),
+          visibility 190ms;
+      }
+
+      @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+        .dropdown {
+          background: rgb(248 252 255 / 0.62);
+          -webkit-backdrop-filter: blur(30px) saturate(145%);
+          backdrop-filter: blur(30px) saturate(145%);
+        }
+      }
+
+      .dropdown[data-open="true"] {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        visibility: visible;
+        pointer-events: auto;
+      }
+
+      .dropdown a {
+        padding: 12px 13px;
+        border-radius: 13px;
+        font-size: 14px;
+        transition:
+          background-color 150ms ease,
+          transform 150ms ease;
+      }
+
+      .dropdown a:hover,
+      .dropdown a:focus-visible {
+        background: rgb(255 255 255 / 0.72);
+        transform: translateX(2px);
+      }
+
+      .action {
+        justify-self: end;
+        min-height: 46px;
+        padding: 0 18px;
+        border-radius: 17px;
+        background: rgb(12 23 41 / 0.84);
+        color: white;
+        font-size: 14px;
+        font-weight: 660;
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.16);
+        transition:
+          transform 180ms var(--ease-out),
+          background-color 180ms ease;
+      }
+
+      .action:hover,
+      .primary-action:hover {
+        transform: translateY(-2px);
+      }
+
+      .menu-toggle {
+        display: none;
       }
 
       .hero {
         display: grid;
-        grid-template-columns: minmax(0, 1.05fr) minmax(280px, 0.72fr);
-        gap: 22px;
+        grid-template-columns: minmax(0, 0.98fr) minmax(320px, 0.72fr);
+        gap: 56px;
         align-items: center;
-        padding: 72px 0 42px;
+        min-height: calc(100svh - 104px);
+        padding: 72px 0 64px;
       }
 
-      .badge-row {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 8px;
-        margin-bottom: 18px;
-      }
-
-      .badge {
-        padding: 8px 12px;
-        border: 1px solid rgb(255 255 255 / 0.28);
-        border-radius: 999px;
-        background: rgb(255 255 255 / 0.13);
-        color: #fff;
+      .eyebrow {
+        margin: 0 0 18px;
+        color: rgb(13 23 40 / 0.56);
         font-size: 12px;
-        font-weight: 900;
-        letter-spacing: -0.02em;
-        box-shadow: 0 0 22px rgb(255 255 255 / 0.12);
+        font-weight: 780;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        text-wrap: balance;
       }
 
       h1 {
-        max-width: 830px;
+        max-width: 760px;
         margin: 0;
-        font-size: clamp(56px, 9vw, 128px);
-        font-weight: 1000;
-        line-height: 0.8;
-        letter-spacing: -0.095em;
-        text-transform: uppercase;
-        text-shadow:
-          4px 4px 0 rgb(0 255 255 / 0.55),
-          -4px -3px 0 rgb(255 0 210 / 0.45),
-          0 0 42px rgb(255 255 255 / 0.36);
-      }
-
-      .gradient-word {
-        display: inline-block;
-        background: linear-gradient(90deg, var(--acid), var(--cyan), var(--pink), var(--orange));
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        filter: drop-shadow(0 0 18px rgb(255 255 255 / 0.46));
+        font-size: clamp(58px, 8.4vw, 116px);
+        font-weight: 660;
+        line-height: 0.88;
+        letter-spacing: -0.078em;
       }
 
       .lede {
-        max-width: 690px;
-        margin: 24px 0 0;
-        color: rgb(255 255 255 / 0.79);
-        font-size: clamp(18px, 2vw, 25px);
-        line-height: 1.36;
+        max-width: 620px;
+        margin: 32px 0 0;
+        color: var(--muted);
+        font-size: clamp(18px, 2vw, 22px);
+        line-height: 1.48;
+        letter-spacing: -0.02em;
       }
 
       .hero-actions {
         display: flex;
         flex-wrap: wrap;
-        gap: 13px;
-        margin-top: 28px;
+        align-items: center;
+        gap: 18px;
+        margin-top: 34px;
       }
 
-      .primary,
-      .secondary {
-        display: inline-flex;
-        align-items: center;
-        min-height: 58px;
+      .primary-action,
+      .secondary-action {
+        min-height: 54px;
         padding: 0 22px;
         border-radius: 19px;
-        font-weight: 950;
-        text-decoration: none;
+        font-size: 15px;
+        font-weight: 680;
+        transition:
+          transform 180ms var(--ease-out),
+          background-color 180ms ease;
       }
 
-      .primary {
-        background: linear-gradient(90deg, var(--acid), white, var(--pink));
-        color: #180029;
-        box-shadow:
-          0 0 44px rgb(219 255 0 / 0.38),
-          0 16px 0 rgb(0 0 0 / 0.28);
-        transform: rotate(-1deg);
+      .primary-action {
+        background: rgb(255 255 255 / 0.26);
       }
 
-      .secondary {
-        border: 2px dashed rgb(255 255 255 / 0.5);
-        background: rgb(255 255 255 / 0.09);
-        color: #fff;
-        transform: rotate(1.5deg) translateY(7px);
+      .secondary-action {
+        color: rgb(13 23 40 / 0.72);
       }
 
-      .ai-panel {
-        position: relative;
-        min-height: 530px;
-        padding: 22px;
-        border: 1px solid rgb(255 255 255 / 0.32);
-        border-radius: 36px 10px 44px 18px;
-        background:
-          radial-gradient(circle at 22% 18%, rgb(255 255 255 / 0.42), transparent 17%),
-          linear-gradient(145deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.04));
-        box-shadow:
-          0 0 90px rgb(47 252 255 / 0.25),
-          inset 0 1px 0 rgb(255 255 255 / 0.48);
-        -webkit-backdrop-filter: blur(4px) saturate(260%);
-        backdrop-filter: blur(4px) saturate(260%);
+      .secondary-action span {
+        display: inline-block;
+        margin-left: 6px;
+        transition: transform 180ms var(--ease-out);
       }
 
-      .ai-panel::before,
-      .ai-panel::after {
-        content: "";
-        position: absolute;
-        border-radius: 999px;
-        pointer-events: none;
+      .secondary-action:hover span {
+        transform: translate(2px, -2px);
       }
 
-      .ai-panel::before {
-        top: 58px;
-        right: -34px;
-        width: 210px;
-        height: 210px;
-        background: linear-gradient(135deg, var(--cyan), var(--pink));
-        filter: blur(12px);
-        opacity: 0.86;
-      }
-
-      .ai-panel::after {
-        bottom: 28px;
-        left: -26px;
-        width: 170px;
-        height: 170px;
-        background: linear-gradient(135deg, var(--acid), var(--orange));
-        filter: blur(16px);
-        opacity: 0.76;
-      }
-
-      .fake-window {
-        position: relative;
-        z-index: 1;
-        display: grid;
-        gap: 13px;
+      .hero-panel {
+        overflow: hidden;
+        min-height: 560px;
         padding: 18px;
-        border: 1px solid rgb(255 255 255 / 0.38);
-        border-radius: 24px 14px 24px 12px;
-        background: rgb(9 0 28 / 0.56);
-        box-shadow:
-          0 14px 50px rgb(0 0 0 / 0.3),
-          inset 0 0 34px rgb(255 255 255 / 0.08);
+        border-radius: 34px;
+      }
+
+      .panel-window {
+        display: grid;
+        gap: 16px;
+        height: 100%;
+        padding: 22px;
+        border-radius: 28px;
+        background: rgb(248 252 255 / 0.76);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.58);
       }
 
       .window-top {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        gap: 12px;
-        color: rgb(255 255 255 / 0.7);
+        gap: 16px;
+        color: var(--soft);
         font-size: 12px;
-        font-weight: 900;
-        letter-spacing: 0.12em;
+        font-weight: 760;
+        letter-spacing: 0.14em;
         text-transform: uppercase;
       }
 
       .dots {
         display: flex;
-        gap: 6px;
+        gap: 7px;
       }
 
       .dots span {
-        width: 11px;
-        height: 11px;
+        width: 9px;
+        height: 9px;
         border-radius: 50%;
-        background: var(--pink);
-        box-shadow: 0 0 10px currentColor;
+        background: #8bb5cd;
       }
 
       .dots span:nth-child(2) {
-        background: var(--acid);
+        background: #b2a7c6;
       }
 
       .dots span:nth-child(3) {
-        background: var(--cyan);
+        background: #d9b4a9;
       }
 
       .prompt-card {
-        padding: 16px;
-        border-radius: 18px;
-        background: linear-gradient(135deg, rgb(255 255 255 / 0.2), rgb(255 255 255 / 0.05));
+        padding: 20px;
+        border-radius: 22px;
+        background: linear-gradient(135deg, rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.42));
+        color: var(--muted);
+        box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.62);
       }
 
       .prompt-card strong {
         display: block;
-        margin-bottom: 9px;
-        color: var(--acid);
+        margin-bottom: 10px;
+        color: var(--ink);
+        font-size: 15px;
+        letter-spacing: -0.02em;
       }
 
       .prompt-card p {
         margin: 0;
-        color: rgb(255 255 255 / 0.74);
-        line-height: 1.48;
+        line-height: 1.55;
       }
 
       .metric-grid {
         display: grid;
         grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 10px;
+        gap: 14px;
       }
 
       .metric {
-        min-height: 112px;
-        padding: 15px;
-        border: 1px solid rgb(255 255 255 / 0.28);
-        border-radius: 20px 7px 18px 9px;
-        background: rgb(255 255 255 / 0.11);
-      }
-
-      .metric:nth-child(2) {
-        transform: translateY(18px);
+        min-height: 138px;
+        padding: 18px;
+        border-radius: 22px;
+        background: rgb(255 255 255 / 0.42);
+        box-shadow:
+          inset 0 1px 0 rgb(255 255 255 / 0.54),
+          0 16px 38px rgb(34 55 88 / 0.08);
       }
 
       .metric b {
         display: block;
-        font-size: 34px;
-        letter-spacing: -0.07em;
+        color: var(--ink);
+        font-size: clamp(34px, 4.2vw, 52px);
+        font-weight: 640;
+        line-height: 1;
+        letter-spacing: -0.06em;
       }
 
       .metric span {
-        color: rgb(255 255 255 / 0.67);
-        font-size: 12px;
-        font-weight: 850;
+        display: block;
+        margin-top: 8px;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.35;
       }
 
-      .marquee {
-        overflow: hidden;
-        margin: 4px calc(50% - 50vw) 34px;
-        border-block: 2px solid rgb(255 255 255 / 0.16);
-        background: linear-gradient(90deg, var(--pink), var(--cyan), var(--acid));
-        color: #120021;
-        font-weight: 1000;
-        text-transform: uppercase;
-        box-shadow: 0 0 40px rgb(255 255 255 / 0.22);
+      .status-strip {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-top: auto;
       }
 
-      .marquee-track {
-        display: flex;
-        gap: 32px;
-        width: max-content;
-        padding: 13px 0;
-        animation: marquee 18s linear infinite;
+      .status-pill {
+        min-height: 86px;
+        padding: 14px;
+        border-radius: 19px;
+        background: rgb(13 23 40 / 0.06);
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.34;
+      }
+
+      .status-pill strong {
+        display: block;
+        margin-bottom: 5px;
+        color: var(--ink);
+        font-size: 14px;
+      }
+
+      .section {
+        padding: 44px 0;
+      }
+
+      .section-header {
+        display: grid;
+        grid-template-columns: minmax(0, 0.9fr) minmax(280px, 0.44fr);
+        gap: 40px;
+        align-items: end;
+        margin-bottom: 24px;
       }
 
       .section-title {
-        max-width: 820px;
-        margin: 0 0 18px;
-        font-size: clamp(36px, 5vw, 68px);
-        font-weight: 1000;
-        line-height: 0.92;
-        letter-spacing: -0.07em;
-        text-shadow: 0 0 25px rgb(255 255 255 / 0.22);
+        max-width: 740px;
+        margin: 0;
+        font-size: clamp(38px, 5.8vw, 76px);
+        font-weight: 650;
+        line-height: 0.94;
+        letter-spacing: -0.066em;
       }
 
-      .slop-grid {
+      .section-copy {
+        margin: 0;
+        color: var(--muted);
+        line-height: 1.62;
+      }
+
+      .feature-grid {
         display: grid;
         grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: 17px;
-        margin: 24px 0 44px;
+        gap: 16px;
       }
 
-      .slop-card {
-        min-height: 260px;
-        padding: 22px;
-        border: 1px solid rgb(255 255 255 / 0.3);
-        border-radius: 30px 9px 34px 12px;
-        background:
-          linear-gradient(135deg, rgb(255 255 255 / 0.18), rgb(255 255 255 / 0.05)),
-          radial-gradient(circle at 90% 0, rgb(255 0 220 / 0.38), transparent 37%);
-        box-shadow:
-          0 18px 60px rgb(0 0 0 / 0.25),
-          inset 0 0 20px rgb(255 255 255 / 0.08);
-        -webkit-backdrop-filter: blur(5px);
-        backdrop-filter: blur(5px);
+      .feature-card {
+        min-height: 286px;
+        padding: 26px;
+        border-radius: 30px;
       }
 
-      .slop-card:nth-child(2) {
-        margin-top: 35px;
-        border-radius: 8px 42px 12px 38px;
-      }
-
-      .slop-card:nth-child(3) {
-        margin-top: -14px;
-      }
-
-      .emoji {
+      .feature-icon {
         display: grid;
-        width: 62px;
-        height: 62px;
-        margin-bottom: 18px;
+        width: 48px;
+        height: 48px;
+        margin-bottom: 34px;
         place-items: center;
-        border-radius: 20px;
-        background: linear-gradient(135deg, var(--acid), var(--cyan));
-        color: #140021;
-        font-size: 30px;
-        box-shadow: 0 0 27px rgb(47 252 255 / 0.45);
+        border-radius: 17px;
+        background: rgb(255 255 255 / 0.3);
+        color: var(--blue);
+        font-weight: 780;
       }
 
-      .slop-card h3 {
+      .feature-card h3 {
         margin: 0 0 12px;
         font-size: 25px;
         line-height: 1;
-        letter-spacing: -0.04em;
+        letter-spacing: -0.045em;
       }
 
-      .slop-card p {
+      .feature-card p {
         margin: 0;
-        color: rgb(255 255 255 / 0.7);
-        line-height: 1.55;
+        color: var(--muted);
+        line-height: 1.58;
       }
 
       .pricing {
         display: grid;
-        grid-template-columns: minmax(0, 0.8fr) minmax(280px, 0.55fr);
-        gap: 20px;
+        grid-template-columns: minmax(0, 0.9fr) minmax(300px, 0.55fr);
+        gap: 16px;
         align-items: stretch;
       }
 
       .price-card,
       .audit-card {
-        padding: 26px;
-        border: 1px solid rgb(255 255 255 / 0.32);
-        border-radius: 36px;
-        background: rgb(255 255 255 / 0.12);
-        box-shadow: 0 22px 70px rgb(0 0 0 / 0.28);
-        -webkit-backdrop-filter: blur(6px) saturate(200%);
-        backdrop-filter: blur(6px) saturate(200%);
+        padding: 32px;
+        border-radius: 34px;
+      }
+
+      .price-card h3,
+      .audit-card h3 {
+        margin: 0;
+        font-size: 28px;
+        letter-spacing: -0.045em;
       }
 
       .price {
         display: flex;
         align-items: flex-start;
         gap: 12px;
-        margin: 8px 0 14px;
+        margin: 22px 0 16px;
       }
 
       .price strong {
-        font-size: clamp(58px, 9vw, 112px);
-        line-height: 0.85;
-        letter-spacing: -0.08em;
+        color: var(--ink);
+        font-size: clamp(58px, 8vw, 104px);
+        font-weight: 640;
+        line-height: 0.84;
+        letter-spacing: -0.075em;
       }
 
       .price span {
-        margin-top: 10px;
-        color: var(--acid);
-        font-weight: 1000;
+        margin-top: 9px;
+        color: var(--soft);
+        font-weight: 700;
       }
 
-      .price-card ul,
-      .audit-card ul {
+      ul {
         display: grid;
         gap: 10px;
+        margin: 0;
         padding-left: 18px;
-        color: rgb(255 255 255 / 0.72);
-        line-height: 1.46;
+        color: var(--muted);
+        line-height: 1.52;
+      }
+
+      .price-card .primary-action {
+        width: max-content;
+        margin-top: 24px;
       }
 
       .audit-card {
-        transform: rotate(1.2deg);
+        background: rgb(13 23 40 / 0.82);
+        color: white;
       }
 
-      .audit-card h3,
-      .price-card h3 {
-        margin: 0;
-        color: var(--acid);
-        font-size: 28px;
-        letter-spacing: -0.04em;
+      .audit-card::before {
+        background:
+          linear-gradient(135deg, rgb(255 255 255 / 0.18), transparent 38%),
+          radial-gradient(circle at 88% 118%, rgb(255 255 255 / 0.12), transparent 42%);
+      }
+
+      .audit-card h3 {
+        color: white;
+      }
+
+      .audit-card ul {
+        color: rgb(255 255 255 / 0.72);
+        margin-top: 22px;
       }
 
       .chat-bubble {
-        position: fixed;
-        right: 18px;
-        bottom: 18px;
-        z-index: 30;
-        width: min(320px, calc(100vw - 36px));
+        margin: 18px 0 0 auto;
+        width: min(330px, calc(100vw - 40px));
         padding: 16px;
-        border: 2px solid rgb(255 255 255 / 0.4);
-        border-radius: 24px 24px 8px 24px;
-        background: linear-gradient(135deg, rgb(255 0 220 / 0.35), rgb(0 252 255 / 0.25));
-        box-shadow:
-          0 0 44px rgb(255 0 220 / 0.4),
-          inset 0 0 30px rgb(255 255 255 / 0.14);
-        -webkit-backdrop-filter: blur(9px);
-        backdrop-filter: blur(9px);
-      }
-
-      .chat-bubble p {
-        margin: 0;
-        color: rgb(255 255 255 / 0.78);
-        font-size: 13px;
-        line-height: 1.42;
+        border-radius: 24px;
       }
 
       .chat-bubble strong {
         display: block;
-        margin-bottom: 4px;
-        color: white;
+        margin-bottom: 5px;
+        letter-spacing: -0.02em;
+      }
+
+      .chat-bubble p {
+        margin: 0;
+        color: var(--muted);
+        font-size: 13px;
+        line-height: 1.46;
       }
 
       .panic-button {
         width: 100%;
         min-height: 44px;
-        margin-top: 10px;
+        margin-top: 12px;
         border: 0;
         border-radius: 999px;
-        background: var(--acid);
-        color: #170021;
+        background: rgb(13 23 40 / 0.86);
+        color: white;
         cursor: pointer;
-        font-weight: 1000;
+        font-weight: 700;
       }
 
       :focus-visible {
-        outline: 4px dotted var(--acid);
-        outline-offset: 4px;
+        outline: 3px solid rgb(14 74 128 / 0.72);
+        outline-offset: 3px;
       }
 
-      @keyframes background-panic {
+      @keyframes drift {
         to {
-          filter: hue-rotate(22deg) saturate(1.18);
+          transform: translate3d(-20px, 18px, 0) rotate(-11deg) scale(1.04);
         }
       }
 
-      @keyframes marquee {
-        to {
-          transform: translateX(-50%);
+      @media (max-width: 900px) {
+        .page-shell {
+          width: min(100% - 32px, 780px);
         }
-      }
 
-      @media (max-width: 860px) {
-        .slop-nav,
+        .nav-shell {
+          grid-template-columns: 1fr auto;
+          padding: 8px 8px 8px 16px;
+        }
+
+        .menu-toggle {
+          display: inline-flex;
+          align-items: center;
+          gap: 9px;
+          min-height: 46px;
+          padding: 0 14px;
+          border: 0;
+          border-radius: 16px;
+          background: rgb(255 255 255 / 0.24);
+          cursor: pointer;
+        }
+
+        .menu-toggle__icon,
+        .menu-toggle__icon::before {
+          display: block;
+          width: 15px;
+          height: 1.5px;
+          background: currentColor;
+          transition: transform 220ms var(--ease-out);
+        }
+
+        .menu-toggle__icon {
+          position: relative;
+        }
+
+        .menu-toggle__icon::before {
+          content: "";
+          position: absolute;
+          transform: translateY(5px);
+        }
+
+        .menu-toggle[aria-expanded="true"] .menu-toggle__icon {
+          transform: rotate(45deg) translateY(2px);
+        }
+
+        .menu-toggle[aria-expanded="true"] .menu-toggle__icon::before {
+          transform: rotate(90deg);
+        }
+
+        .nav-links {
+          position: absolute;
+          top: calc(100% + 10px);
+          left: 0;
+          right: 0;
+          z-index: 2;
+          display: grid;
+          justify-self: stretch;
+          width: auto;
+          align-items: stretch;
+          grid-auto-rows: minmax(50px, auto);
+          gap: 4px;
+          padding: 10px;
+          border: 1px solid rgb(255 255 255 / 0.58);
+          border-radius: 22px;
+          background: rgb(238 244 250 / 0.96);
+          box-shadow: var(--lg-shadow);
+          opacity: 0;
+          transform: translateY(-8px);
+          visibility: hidden;
+          pointer-events: none;
+          transition:
+            opacity 180ms ease,
+            transform 240ms var(--ease-out),
+            visibility 180ms;
+        }
+
+        @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+          .nav-links {
+            background: rgb(238 244 250 / 0.98);
+            -webkit-backdrop-filter: blur(34px) saturate(145%);
+            backdrop-filter: blur(34px) saturate(145%);
+          }
+        }
+
+        .nav-links[data-open="true"] {
+          opacity: 1;
+          transform: translateY(0);
+          visibility: visible;
+          pointer-events: auto;
+        }
+
+        .nav-links > a,
+        .nav-trigger {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          width: 100%;
+          min-height: 48px;
+          padding-inline: 16px;
+          border-radius: 16px;
+          background: rgb(255 255 255 / 0.42);
+          color: var(--ink);
+          font-size: 16px;
+        }
+
+        .nav-item {
+          padding: 0;
+          margin: 0;
+        }
+
+        .dropdown {
+          position: static;
+          width: 100%;
+          max-height: 0;
+          padding: 0 8px;
+          overflow: hidden;
+          border-width: 0;
+          opacity: 0;
+          transform: none;
+          visibility: hidden;
+          transition:
+            max-height 260ms var(--ease-out),
+            padding 260ms var(--ease-out),
+            opacity 180ms ease;
+        }
+
+        .dropdown[data-open="true"] {
+          max-height: 220px;
+          padding: 8px;
+          border-width: 1px;
+          opacity: 1;
+          visibility: visible;
+        }
+
+        .action {
+          display: none;
+        }
+
         .hero,
+        .section-header,
         .pricing {
           grid-template-columns: 1fr;
         }
 
-        .slop-nav {
-          position: relative;
-        }
-
-        .nav-links {
-          justify-content: flex-start;
-        }
-
         .hero {
-          padding-top: 44px;
-        }
-
-        .ai-panel {
+          gap: 34px;
           min-height: auto;
+          padding-top: 60px;
         }
 
-        .slop-grid {
+        .feature-grid {
           grid-template-columns: 1fr;
         }
 
-        .slop-card,
-        .slop-card:nth-child(2),
-        .slop-card:nth-child(3),
-        .audit-card,
-        .primary,
-        .secondary {
-          margin-top: 0;
-          transform: none;
+        .status-strip {
+          grid-template-columns: 1fr;
         }
 
         .chat-bubble {
-          position: static;
           width: 100%;
           margin-top: 28px;
+        }
+
+        .scene-orb--blue {
+          right: -38%;
+          width: 98vw;
+        }
+
+        .scene-orb--violet {
+          right: -40%;
+          width: 92vw;
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page-shell {
+          width: min(100% - 28px, 780px);
+        }
+
+        h1 {
+          font-size: clamp(50px, 16vw, 74px);
+        }
+
+        .hero-panel,
+        .panel-window,
+        .price-card,
+        .audit-card,
+        .feature-card {
+          border-radius: 26px;
+          padding: 22px;
+        }
+
+        .metric-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .hero-actions {
+          align-items: flex-start;
+          flex-direction: column;
         }
       }
 
       @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
         *,
         *::before,
         *::after {
@@ -687,199 +918,274 @@
           transition-duration: 0.01ms !important;
         }
       }
+
+      @media (forced-colors: active) {
+        .glass,
+        .nav-links,
+        .dropdown {
+          border: 1px solid CanvasText;
+          background: Canvas;
+          color: CanvasText;
+        }
+      }
     </style>
   </head>
   <body>
+    <span class="scene-orb scene-orb--blue" aria-hidden="true"></span>
+    <span class="scene-orb scene-orb--violet" aria-hidden="true"></span>
+    <span class="scene-orb scene-orb--peach" aria-hidden="true"></span>
+
     <div class="page-shell">
-      <nav class="slop-nav" aria-label="Bad AI baseline navigation">
-        <a class="logo" href="#">
-          <span class="logo-mark">AI</span>
-          <span>
-            <strong>PromptlyMax</strong>
-            <span>website 9000</span>
-          </span>
-        </a>
+      <header class="site-header">
+        <nav class="glass nav-shell" aria-label="Primary navigation">
+          <a class="brand" href="#" aria-label="PromptlyMax home">
+            <span class="brand-mark"></span>
+            <span>PromptlyMax</span>
+          </a>
 
-        <div class="nav-links">
-          <a href="#features">Product ✨</a>
-          <a href="#features">AI Agents</a>
-          <button class="nav-trigger" type="button" aria-expanded="false">Solutions ▾</button>
-          <a href="#pricing">Pricing-ish</a>
-          <a href="#audit">Trust Center</a>
-        </div>
+          <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links">
+            <span>Menu</span>
+            <span class="menu-toggle__icon" aria-hidden="true"></span>
+          </button>
 
-        <a class="cta" href="#pricing">Generate my unicorn 🚀</a>
-      </nav>
+          <div class="nav-links" id="nav-links">
+            <a href="#features">Product</a>
+            <div class="nav-item">
+              <button class="nav-trigger" type="button" aria-expanded="false">
+                Solutions <span aria-hidden="true">⌄</span>
+              </button>
+              <div class="glass dropdown">
+                <a href="#features">Brand systems</a>
+                <a href="#pricing">Growth workspace</a>
+                <a href="#audit">Design audit</a>
+              </div>
+            </div>
+            <a href="#pricing">Pricing</a>
+            <a href="#audit">Quality</a>
+          </div>
+
+          <a class="action" href="#pricing">Start refining</a>
+        </nav>
+      </header>
 
       <main>
         <section class="hero">
           <div>
-            <div class="badge-row" aria-label="Overused badges">
-              <span class="badge">#1 AI-powered</span>
-              <span class="badge">Quantum-ready</span>
-              <span class="badge">10x synergy</span>
-              <span class="badge">No-code-ish</span>
-              <span class="badge">Probably secure</span>
-            </div>
-
-            <h1>
-              Turn vibes into
-              <span class="gradient-word">viral AI revenue</span>
-              instantly.
-            </h1>
-
+            <p class="eyebrow">AI workspace · redesigned with FU—Liquiglass</p>
+            <h1>Clearer AI pages with light inside them.</h1>
             <p class="lede">
-              The autonomous hyper-personalized growth operating system that aligns your brand,
-              funnel, CRM, strategy, analytics, community, sales team, and inner child in one
-              magical dashboard.
+              PromptlyMax turns scattered AI output into a composed product workspace: readable
+              navigation, grounded claims, restrained glass, and calm motion that keeps the
+              interface usable.
             </p>
-
             <div class="hero-actions">
-              <a class="primary" href="#pricing">Start free forever today</a>
-              <a class="secondary" href="#audit">Watch 97-second demo probably</a>
+              <a class="glass primary-action" href="#features">Explore the system</a>
+              <a class="secondary-action" href="#audit">See what changed <span>↗</span></a>
             </div>
           </div>
 
-          <aside class="ai-panel" aria-label="Fake AI dashboard preview">
-            <div class="fake-window">
+          <aside class="glass hero-panel" aria-label="AI workspace preview">
+            <div class="panel-window">
               <div class="window-top">
-                <span>Neural output</span>
+                <span>Workspace summary</span>
                 <span class="dots" aria-hidden="true"><span></span><span></span><span></span></span>
               </div>
 
               <div class="prompt-card">
-                <strong>Prompt:</strong>
+                <strong>Design brief</strong>
                 <p>
-                  “Make us Apple, Stripe, Tesla, Notion, Duolingo, and NASA but also warmer and
-                  Gen-Z. Use liquid glass, but louder.”
+                  Replace noisy AI-generated spectacle with a premium material system: calm
+                  background, readable hierarchy, selective glass, and production-ready interaction.
                 </p>
               </div>
 
               <div class="metric-grid">
                 <div class="metric">
-                  <b>999%</b>
-                  <span>AI confidence lift</span>
+                  <b>3</b>
+                  <span>material levels for navigation, cards, and dense menus</span>
                 </div>
                 <div class="metric">
-                  <b>4.8s</b>
-                  <span>to brand transformation</span>
+                  <b>8/8</b>
+                  <span>liquid-glass safeguards detected by the audit script</span>
                 </div>
                 <div class="metric">
-                  <b>∞</b>
-                  <span>meetings summarized</span>
+                  <b>24px</b>
+                  <span>baseline blur, tuned with tint instead of visual fog</span>
                 </div>
                 <div class="metric">
-                  <b>42k</b>
-                  <span>synthetic leads maybe</span>
+                  <b>44px</b>
+                  <span>minimum touch target for mobile navigation controls</span>
+                </div>
+              </div>
+
+              <div class="status-strip">
+                <div class="status-pill">
+                  <strong>Background</strong>
+                  Broad tonal fields keep text stable.
+                </div>
+                <div class="status-pill">
+                  <strong>Motion</strong>
+                  Short state changes, no filter animation.
+                </div>
+                <div class="status-pill">
+                  <strong>Fallbacks</strong>
+                  Opaque surfaces preserve readability.
                 </div>
               </div>
             </div>
           </aside>
         </section>
 
-        <div class="marquee" aria-hidden="true">
-          <div class="marquee-track">
-            <span>AI-native</span>
-            <span>hypergrowth</span>
-            <span>frictionless</span>
-            <span>autonomous</span>
-            <span>agentic</span>
-            <span>conversion cloud</span>
-            <span>AI-native</span>
-            <span>hypergrowth</span>
-            <span>frictionless</span>
-            <span>autonomous</span>
-            <span>agentic</span>
-            <span>conversion cloud</span>
+        <section class="section" id="features">
+          <div class="section-header">
+            <h2 class="section-title">From generated chaos to a coherent interface system.</h2>
+            <p class="section-copy">
+              The page keeps the original AI product idea, but removes the inflated claims, scattered
+              cards, and high-frequency decoration that made the baseline feel cheap.
+            </p>
           </div>
-        </div>
 
-        <section id="features">
-          <h2 class="section-title">Everything is a glass card and every card wants attention.</h2>
-          <div class="slop-grid">
-            <article class="slop-card">
-              <span class="emoji">🧠</span>
-              <h3>Strategy autopilot that talks like a consultant.</h3>
+          <div class="feature-grid">
+            <article class="glass feature-card">
+              <span class="feature-icon">01</span>
+              <h3>Calm background first.</h3>
               <p>
-                Generates decks, slogans, funnels, roadmaps, and “north star” statements with
-                aggressive confidence and almost no hierarchy.
+                Large gradients and a few soft forms create refraction without placing visual noise
+                directly behind copy or navigation.
               </p>
             </article>
 
-            <article class="slop-card">
-              <span class="emoji">📈</span>
-              <h3>Growth metrics with suspiciously perfect curves.</h3>
+            <article class="glass feature-card">
+              <span class="feature-icon">02</span>
+              <h3>Glass with hierarchy.</h3>
               <p>
-                Turn any spreadsheet into a glowing chart. Works best when nobody asks where the
-                numbers came from.
+                Navigation, panels, and menus use related but distinct opacity, blur, edge light, and
+                shadow levels.
               </p>
             </article>
 
-            <article class="slop-card">
-              <span class="emoji">💬</span>
-              <h3>Chatbot vibes installed everywhere.</h3>
+            <article class="glass feature-card">
+              <span class="feature-icon">03</span>
+              <h3>Interaction stays quiet.</h3>
               <p>
-                Add floating AI help to every corner of the page, even places where the user just
-                wants to read.
+                Hover, click, keyboard focus, Escape close, and mobile menu behavior all share one
+                predictable state model.
               </p>
             </article>
           </div>
         </section>
 
-        <section class="pricing" id="pricing">
-          <article class="price-card">
-            <h3>Founder Plan</h3>
+        <section class="section pricing" id="pricing">
+          <article class="glass price-card">
+            <p class="eyebrow">Starter plan</p>
+            <h3>Refine one AI-generated landing page.</h3>
             <div class="price">
               <strong>$9</strong>
-              <span>/mo until it becomes enterprise</span>
+              <span>/month demo pricing</span>
             </div>
             <ul>
-              <li>Unlimited brand miracles with fair-use ambiguity.</li>
-              <li>Seven dashboard tabs that do roughly the same thing.</li>
-              <li>Premium neon blur surfaces on every component.</li>
-              <li>AI-generated copy that says “seamless” every third sentence.</li>
+              <li>Replace buzzword-heavy sections with clear product hierarchy.</li>
+              <li>Apply reusable glass tokens instead of one-off effects.</li>
+              <li>Support desktop hover, keyboard focus, and touch navigation.</li>
+              <li>Keep fallback surfaces readable when blur is unsupported.</li>
             </ul>
-            <a class="primary" href="#">Buy before the timer invents urgency</a>
+            <a class="glass primary-action" href="#audit">Audit this page</a>
           </article>
 
-          <aside class="audit-card" id="audit">
-            <h3>Why this is a useful bad baseline</h3>
+          <aside class="glass audit-card" id="audit">
+            <p class="eyebrow">Quality pass</p>
+            <h3>What FU—Liquiglass improved</h3>
             <ul>
-              <li>Noisy background directly behind important text.</li>
-              <li>Too many gradients, glows, badges, and buzzwords.</li>
-              <li>Glass effect exists, but it has no material hierarchy.</li>
-              <li>Navigation has weak structure and inconsistent spacing.</li>
-              <li>Metrics, copy, and CTA language feel generic and AI-generated.</li>
+              <li>Replaced neon noise with broad, stable tonal structure.</li>
+              <li>Reduced glow, shadow, and gradient intensity across the page.</li>
+              <li>Made the navigation legible, responsive, and keyboard-aware.</li>
+              <li>Separated glass hierarchy for nav, dropdowns, cards, and panel UI.</li>
+              <li>Added reduced-motion and forced-colors safeguards.</li>
             </ul>
           </aside>
         </section>
 
-        <aside class="chat-bubble" aria-label="Overeager AI assistant">
-          <strong>AI Growth Copilot is online 🟢</strong>
+        <aside class="glass chat-bubble" aria-label="AI assistant">
+          <strong>Refinement assistant</strong>
           <p>
-            Hi! I detected that you have 18 conversion leaks, 4 brand vibes, and one missing
-            thought-leadership moat. Want me to regenerate everything?
+            This page was intentionally transformed from an overcooked AI baseline into a calmer,
+            demo-ready liquid-glass experience.
           </p>
-          <button class="panic-button" type="button">Yes, make it more AI</button>
+          <button class="panic-button" type="button">Show refinement note</button>
         </aside>
       </main>
     </div>
 
     <script>
-      const trigger = document.querySelector(".nav-trigger");
-      const panicButton = document.querySelector(".panic-button");
-      let chaos = 0;
+      const menuToggle = document.querySelector(".menu-toggle");
+      const navLinks = document.querySelector(".nav-links");
+      const navItem = document.querySelector(".nav-item");
+      const navTrigger = document.querySelector(".nav-trigger");
+      const dropdown = document.querySelector(".dropdown");
+      const noteButton = document.querySelector(".panic-button");
+      let pointerActivatingTrigger = false;
 
-      trigger.addEventListener("click", () => {
-        const open = trigger.getAttribute("aria-expanded") !== "true";
-        trigger.setAttribute("aria-expanded", String(open));
-        trigger.textContent = open ? "Solutions ▲" : "Solutions ▾";
+      function setDropdown(open) {
+        navTrigger.setAttribute("aria-expanded", String(open));
+        dropdown.dataset.open = String(open);
+      }
+
+      function setMobileMenu(open) {
+        menuToggle.setAttribute("aria-expanded", String(open));
+        navLinks.dataset.open = String(open);
+        if (!open) setDropdown(false);
+      }
+
+      navItem.addEventListener("pointerenter", () => {
+        if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) setDropdown(true);
       });
 
-      panicButton.addEventListener("click", () => {
-        chaos += 1;
-        document.body.style.filter = `hue-rotate(${chaos * 38}deg) saturate(${1 + chaos * 0.12})`;
-        panicButton.textContent = chaos > 2 ? "Too much AI. Please stop." : "More AI applied ✨";
+      navItem.addEventListener("pointerleave", () => {
+        if (window.matchMedia("(hover: hover) and (min-width: 901px)").matches) setDropdown(false);
+      });
+
+      navTrigger.addEventListener("pointerdown", () => {
+        pointerActivatingTrigger = true;
+      });
+
+      navItem.addEventListener("focusin", () => {
+        if (!pointerActivatingTrigger) setDropdown(true);
+      });
+
+      navItem.addEventListener("focusout", (event) => {
+        if (!navItem.contains(event.relatedTarget)) setDropdown(false);
+      });
+
+      navTrigger.addEventListener("click", () => {
+        setDropdown(navTrigger.getAttribute("aria-expanded") !== "true");
+        pointerActivatingTrigger = false;
+      });
+
+      menuToggle.addEventListener("click", () => {
+        setMobileMenu(menuToggle.getAttribute("aria-expanded") !== "true");
+      });
+
+      document.addEventListener("pointerdown", (event) => {
+        if (!event.target.closest(".nav-shell")) {
+          setDropdown(false);
+          setMobileMenu(false);
+        }
+      });
+
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") {
+          setDropdown(false);
+          setMobileMenu(false);
+          menuToggle.focus();
+        }
+      });
+
+      navLinks.addEventListener("click", (event) => {
+        if (event.target.matches("a") && window.innerWidth <= 900) setMobileMenu(false);
+      });
+
+      noteButton.addEventListener("click", () => {
+        noteButton.textContent = "Noise reduced. Hierarchy restored.";
       });
     </script>
   </body>

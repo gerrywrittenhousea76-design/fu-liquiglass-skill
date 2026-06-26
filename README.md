@@ -52,6 +52,10 @@ skill/fu-liquiglass/assets/demo/ai-slop.html
 使用 $fu-liquiglass 优化 ai-slop.html，让它从劣质 AI 生成感变成克制、清晰、有苹果官网质感的液态玻璃网页。
 ```
 
+优化后的示例效果：
+
+![FU—Liquiglass 优化后的 AI 页面](docs/images/ai-slop-optimized-desktop.jpg)
+
 典型效果包括：
 
 - 普通导航升级为带背景折射感的透明玻璃导航；
@@ -195,6 +199,10 @@ Example demo prompt:
 Use $fu-liquiglass to refine ai-slop.html from an overcooked AI-generated page
 into a restrained, readable, Apple-inspired liquid-glass website.
 ```
+
+Optimized example:
+
+![AI page refined with FU—Liquiglass](docs/images/ai-slop-optimized-desktop.jpg)
 
 Typical outcomes include:
 
