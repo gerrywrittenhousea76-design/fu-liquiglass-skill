@@ -200,7 +200,11 @@
 
       .nav-links > a,
       .nav-trigger {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         min-height: 44px;
+        min-width: 92px;
         padding: 0 14px;
         border: 0;
         border-radius: 15px;
@@ -752,27 +756,29 @@
         }
 
         .nav-links {
-          position: absolute;
-          top: calc(100% + 10px);
-          left: 0;
-          right: 0;
+          grid-column: 1 / -1;
           z-index: 2;
           display: grid;
           justify-self: stretch;
-          width: auto;
+          width: 100%;
           align-items: stretch;
           grid-auto-rows: minmax(50px, auto);
           gap: 4px;
+          max-height: 0;
+          margin-top: 0;
           padding: 10px;
           border: 1px solid rgb(255 255 255 / 0.58);
           border-radius: 22px;
           background: rgb(238 244 250 / 0.96);
           box-shadow: var(--lg-shadow);
+          overflow: hidden;
           opacity: 0;
-          transform: translateY(-8px);
+          transform: translateY(-6px);
           visibility: hidden;
           pointer-events: none;
           transition:
+            max-height 260ms var(--ease-out),
+            margin-top 220ms var(--ease-out),
             opacity 180ms ease,
             transform 240ms var(--ease-out),
             visibility 180ms;
@@ -787,6 +793,8 @@
         }
 
         .nav-links[data-open="true"] {
+          max-height: 420px;
+          margin-top: 10px;
           opacity: 1;
           transform: translateY(0);
           visibility: visible;
@@ -795,10 +803,9 @@
 
         .nav-links > a,
         .nav-trigger {
-          display: flex;
-          align-items: center;
           justify-content: space-between;
           width: 100%;
+          min-width: 0;
           min-height: 48px;
           padding-inline: 16px;
           border-radius: 16px;
