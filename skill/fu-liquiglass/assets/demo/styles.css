@@ -390,7 +390,7 @@ h1 {
   }
 }
 
-@media (max-width: 720px) {
+@media (max-width: 640px) {
   :root {
     --lg-blur: 19px;
   }

@@ -26,6 +26,16 @@ FU—Liquiglass 是一个用于网页设计与前端实现的 Codex Skill。它�
 
 使用 FU—Liquiglass 后，Codex 会优先从背景、玻璃层级、文字可读性和交互方式整体设计页面，而不是堆叠透明度和模糊参数。
 
+#### Before / After 演示
+
+仓库内置了一个对比演示页：左侧复刻最开始的参考网页结构，右侧展示使用 FU—Liquiglass 后的液态玻璃优化结果。
+
+![FU—Liquiglass Before / After 对比演示](docs/images/before-after-showcase.jpg)
+
+```text
+skill/fu-liquiglass/assets/demo/before-after.html
+```
+
 典型效果包括：
 
 - 普通导航升级为带背景折射感的透明玻璃导航；
@@ -110,7 +120,7 @@ skill/fu-liquiglass/
 └── scripts/liquiglass-audit.mjs
 ```
 
-直接打开 `skill/fu-liquiglass/assets/demo/index.html`，即可查看无依赖演示页面。
+直接打开 `skill/fu-liquiglass/assets/demo/before-after.html`，即可查看 Before / After 对比演示；打开 `skill/fu-liquiglass/assets/demo/index.html` 可查看 After 的完整无依赖演示页面。
 
 ### 设计声明
 
@@ -142,6 +152,16 @@ It helps Codex:
 ### What the result looks like
 
 FU—Liquiglass guides Codex to design the background, material hierarchy, readability, and interaction model as one coherent system instead of stacking arbitrary transparency and blur values.
+
+#### Before / After demo
+
+The repository includes a comparison page: the left side recreates the first reference page structure, while the right side shows the FU—Liquiglass upgrade.
+
+![FU—Liquiglass Before / After showcase](docs/images/before-after-showcase.jpg)
+
+```text
+skill/fu-liquiglass/assets/demo/before-after.html
+```
 
 Typical outcomes include:
 
@@ -229,7 +249,7 @@ skill/fu-liquiglass/
 └── scripts/liquiglass-audit.mjs
 ```
 
-Open `skill/fu-liquiglass/assets/demo/index.html` to view the dependency-free demo.
+Open `skill/fu-liquiglass/assets/demo/before-after.html` to view the Before / After showcase, or open `skill/fu-liquiglass/assets/demo/index.html` for the standalone After demo.
 
 ### Design statement
 

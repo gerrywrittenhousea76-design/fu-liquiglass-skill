@@ -24,6 +24,7 @@ Create restrained liquid-glass interfaces that stay readable, responsive, access
 - Read [references/implementation.md](references/implementation.md) when implementing CSS, SVG refraction, React behavior, or fallbacks.
 - Read [references/qa-checklist.md](references/qa-checklist.md) before final verification.
 - Reuse [assets/demo](assets/demo) when a lightweight standalone starter or visual reference is useful.
+  Use `assets/demo/before-after.html` when a public before/after showcase is needed.
 - Run `node scripts/liquiglass-audit.mjs <project-path>` for a static implementation audit. Add `--strict` when missing production safeguards should fail the command.
 
 ## Build the surface primitive
@@ -83,4 +84,3 @@ For enhanced refraction:
 - Verify Safari-compatible `-webkit-backdrop-filter`.
 - Never copy Apple logos, product imagery, proprietary typefaces, or protected page content. Reproduce interaction and material principles with original assets.
 - Do not call the result complete until the build passes and desktop/mobile visual checks show no overflow, illegible text, broken focus, or abrupt motion.
-

@@ -61,5 +61,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 navLinks.addEventListener("click", (event) => {
-  if (event.target.matches("a") && window.innerWidth <= 720) setMobileMenu(false);
+  if (event.target.matches("a") && window.innerWidth <= 640) setMobileMenu(false);
 });
+
+if (new URLSearchParams(window.location.search).get("menu") === "open") {
+  requestAnimationFrame(() => setDropdown(true));
+}
