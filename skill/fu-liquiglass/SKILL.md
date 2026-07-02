@@ -1,6 +1,6 @@
 ---
 name: fu-liquiglass
-description: Design, build, redesign, or refine websites and web applications with a polished Apple-inspired liquid-glass visual system. Use when Codex is asked to create or improve translucent navigation, glass menus, refractive surfaces, edge highlights, layered blur, hover expansion, premium Apple-like web styling, responsive glass UI, or to make an existing frontend feel clearer, calmer, more dimensional, and production-ready.
+description: Design, build, audit, redesign, or refine existing frontend websites and web applications with a polished Apple-inspired liquid-glass visual system. Use when Codex is asked to improve an existing UI without changing its product identity, fix inconsistent spacing or hierarchy, refine navigation, dashboards, tables, forms, cards, overlays, responsive behavior, or accessibility, or create translucent navigation, glass menus, refractive surfaces, edge highlights, layered blur, hover expansion, and premium responsive glass UI.
 ---
 
 # FU—Liquiglass
@@ -9,14 +9,40 @@ Create restrained liquid-glass interfaces that stay readable, responsive, access
 
 ## Workflow
 
-1. Inspect the existing stack, layout, components, design tokens, breakpoints, and user-authored changes.
+1. Inspect the existing stack, routes, layout, components, design tokens, breakpoints, and user-authored changes. Run the current page before editing when possible.
 2. Play back the visual brief in one compact sentence. Infer missing details when the request is clear; ask only when a decision materially changes the product.
-3. Preserve the current framework and content unless replacement is requested. Avoid adding a UI library for an effect that CSS can provide.
-4. Establish a calm background before tuning glass. Use broad tonal regions, depth, and a clear focal area; avoid high-frequency detail directly behind text.
-5. Define reusable liquid-glass tokens and one shared surface primitive.
-6. Apply glass selectively to navigation, controls, cards, overlays, and focal actions. Keep ordinary content surfaces simpler.
-7. Add pointer, keyboard, touch, reduced-motion, and browser fallbacks.
-8. Run the project checks, inspect desktop and mobile screenshots, and iterate until text, edges, layering, and motion remain clear.
+3. Identify the highest-impact UI problems first: hierarchy, alignment, spacing, typography, contrast, navigation, responsive behavior, then material effects.
+4. Preserve the current framework, product structure, content, brand character, and working behavior unless replacement is requested. Avoid adding a UI library for an effect that CSS can provide.
+5. Establish a calm background before tuning glass. Use broad tonal regions, depth, and a clear focal area; avoid high-frequency detail directly behind text.
+6. Reuse existing tokens when sound; otherwise define a small compatible token layer and one shared liquid-glass surface primitive.
+7. Apply glass selectively to navigation, controls, cards, overlays, and focal actions. Keep dense content, tables, forms, and long reading surfaces simpler and more opaque.
+8. Add pointer, keyboard, touch, reduced-motion, forced-colors, and browser fallbacks.
+9. Run project checks, inspect desktop and mobile screenshots, and iterate until text, edges, alignment, layering, and motion remain clear.
+
+## Existing frontend refinement mode
+
+When improving an existing page, treat the task as a controlled visual refactor rather than a replacement:
+
+1. Capture or inspect the current desktop and mobile states before editing.
+2. Preserve routes, data flow, business logic, semantic structure, and stable component APIs.
+3. Keep recognizable brand colors and content unless the user explicitly asks for a new direction.
+4. Fix structural problems before styling details: container width, grid, alignment, spacing rhythm, typography scale, and responsive collapse.
+5. Map repeated values into tokens instead of scattering one-off colors, shadows, radii, and blur values.
+6. Upgrade shared primitives first so navigation, buttons, cards, inputs, and overlays remain consistent.
+7. Compare before and after at equivalent viewport sizes. Verify that polish did not reduce information density, scanability, or task speed.
+
+Do not rewrite a functioning application into a different framework, replace real content with placeholder copy, or redesign every component merely to make the change look larger.
+
+## Product UI and data-dense surfaces
+
+For dashboards, finance systems, admin panels, analytics products, CRM, and other data-heavy interfaces:
+
+- Use glass to establish chrome and elevation: navigation, sidebars, toolbars, filters, floating actions, and modal shells.
+- Prefer solid or dense surfaces for tables, forms, charts, transaction lists, and critical values.
+- Keep columns aligned, numeric values tabular, headers persistent where useful, and status meaning available beyond color alone.
+- Preserve compact information density; do not inflate every row into a large floating card.
+- Reduce decoration around warnings, balances, totals, and irreversible actions so meaning stays immediate.
+- Let charts use restrained color and accurate hover or focus values; avoid glow that obscures marks.
 
 ## Load references selectively
 

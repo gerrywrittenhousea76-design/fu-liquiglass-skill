@@ -14,6 +14,8 @@ FU—Liquiglass 是一个用于网页设计与前端实现的 Codex Skill。它�
 
 它可以帮助 Codex：
 
+- 先诊断已有前端的层级、对齐、间距、字体、响应式和可访问性问题；
+- 在保留现有框架、业务逻辑、页面内容和品牌风格的前提下优化 UI；
 - 设计半透明导航栏、下拉菜单、卡片、浮层和操作按钮；
 - 实现背景模糊、折射感、玻璃染色、边缘高光与空间阴影；
 - 添加克制的 hover、展开、收起和状态切换动效；
@@ -99,6 +101,18 @@ cp -R fu-liquiglass-skill/skill/fu-liquiglass ~/.codex/skills/
 背景折射、边缘高光、hover 展开和移动端菜单，同时保证文字清晰和性能。
 ```
 
+优化已有前端项目时，推荐使用：
+
+```text
+使用 $fu-liquiglass 审计并优化当前前端 UI。保留现有技术栈、业务逻辑、
+页面内容和品牌风格，先修复层级、对齐、间距、字体和响应式问题，再选择性地
+为导航、工具栏、筛选器和浮层加入克制的液态玻璃效果。不要把表格、表单和
+高密度数据区域全部透明化。完成后检查桌面端与移动端，并运行项目原有检查。
+```
+
+对于财务、后台和数据看板，应遵循“玻璃用于界面层级，实色用于核心数据”：
+导航、侧边栏、筛选器和弹窗可以体现材质感；表格、图表、金额和关键状态必须优先保证可读性与扫描效率。
+
 适合的使用场景：
 
 - 官网、产品页和品牌落地页；
@@ -161,6 +175,8 @@ FU—Liquiglass is an open-source Codex Skill for designing and implementing pol
 
 It helps Codex:
 
+- audit hierarchy, alignment, spacing, typography, responsiveness, and accessibility before changing visual effects;
+- refine an existing frontend while preserving its framework, business logic, content, and product identity;
 - design translucent navigation, dropdowns, cards, overlays, and controls;
 - implement background blur, refraction, tint, edge highlights, and spatial shadows;
 - add restrained hover, expansion, closing, and state-transition motion;

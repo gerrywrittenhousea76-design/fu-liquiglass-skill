@@ -1,4 +1,4 @@
 interface:
   display_name: "FU—Liquiglass"
-  short_description: "把任意网页升级为克制清晰、可访问且高性能的液态玻璃界面"
-  default_prompt: "Use $fu-liquiglass to redesign and implement this webpage with a polished Apple-inspired liquid-glass system."
+  short_description: "在保留产品风格和功能的前提下，优化前端 UI 与液态玻璃体验"
+  default_prompt: "Use $fu-liquiglass to audit and refine this existing frontend UI. Preserve its framework, product identity, content, and working behavior while improving hierarchy, alignment, responsiveness, accessibility, and restrained Apple-inspired liquid-glass styling."
